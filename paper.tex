@@ -1,0 +1,706 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{135863}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Akram Younso (project director and contact)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\bfseries\color{ink} One Long Connector Suffices for Graceful Tree Subdivisions}
+\author{Akram Younso\\ \small Project director and contact person\\
+\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\date{31 December 2026}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a collection of $\alpha$-labelable trees joined along a tree by paths of arbitrary positive lengths. Given the piece labelings we construct a graceful labeling whenever one path is sufficiently long, with a threshold linear in the maximum piece order and polynomial in the number of paths. For subdivisions of a tree of order $t$ this bounds the order of every possible exception by a polynomial in $t$, independently of all length ratios.
+\end{abstract}
+
+\section{The connector theorem}
+A graceful order on a tree of order $s$ uses every integer from zero to $s-1$ once and achieves all lengths from one to $s-1$ as absolute differences. An $\alpha$ labeling is a graceful order with a cut between the two color classes. Singletons are allowed as degenerate pieces, and paths have such orders by alternately taking the smallest and largest unused labels.
+This is a quantitative extension of the six-edge subdivision problem in \cite{previous}. The goal here is a bound for unrestricted numbers of connectors. The construction only uses the seed and path operations proved here.
+
+The general large-order theorems \cite{large,folz,long} already imply an absolute bound on the order of exceptions, and hence the existential consequence of our theorem by increasing the exponent. Our purpose is a direct construction from the supplied piece orders. It uses no large-tree cutoff, matching theorem or search over graceful permutations. We do not claim a new general order bound.
+
+\begin{theorem}[Longest connector]\label{longest}
+Join $r+1$ disjoint $\alpha$-labelable trees of order at most $b$ by $r\ge1$ paths with disjoint new interiors, so the incidence graph is a tree. Singletons and repeated attachment vertices are allowed. There is an absolute $C$ such that
+\[
+ \max_i L_i\ge(2r)^C b
+\]
+suffices for gracefulness, with arbitrary positive lengths elsewhere.
+\end{theorem}
+
+\paragraph{Proof and construction.}
+We give the reduction and allocation here. Appendix~\ref{app:polynomial-maximum-connector}
+(abbreviated MC) gives the full construction. Numbers following MC
+refer to its local sections. Appendices A and B supply the starting
+trees, residue choices, returns and closure operations.
+
+For clarity, the proof uses the following three implications.
+The exact single-edge construction of Appendix~\ref{app:polynomial-alpha-seed}
+prepares the components containing all short connections, at polynomial
+cost, using Lemma~\ref{path} and Section~\ref{tails}. The row construction
+of Appendix B restores the long connections with fixed charges and
+adjustable shares. Finally local Section 6 of
+Appendix~\ref{app:polynomial-maximum-connector} realizes each prescribed
+subtree total. Subtract the totals for its children from each such
+total to recover the individual length. The remaining length at
+the root follows by conservation. The spine of the argument is
+therefore independent of the ratios of the prescribed lengths.
+\hfill$\square$
+
+\begin{corollary}
+If a tree of order $t\ge2$ is subdivided independently along any set of edges, every nongraceful outcome has order at most $1+(t-1)(2t-2)^C$.
+\end{corollary}
+\begin{proof}
+Use the original vertices as singleton pieces and count each unchanged edge as a path of length one. A failure has all lengths below $(2t-2)^C$, and their sum counts its edges.
+\end{proof}
+The same argument gives a bound in terms of the number $l$ of leaves of the resulting tree. Suppress every vertex of degree two. The remaining tree has at most $2l-2$ vertices by summing degrees, so one can take $t=2l-2$ in the upper bound. These implications do not decide the remaining finite cases.
+
+\section{Path coordinates and exchanging tails}
+A tree of order $s$ is $\alpha$-labeled if it is graceful and all edges cross a single cut of its ranks. The two bands are contiguous. We record the path conventions explicitly (compare Cattell \cite{cattell}).
+
+\begin{lemma}\label{path}
+On a path of order $2b+\delta$, $\delta\in\{0,1\}$, one can start in a band of width $b+\delta$ at any index $e$ except the middle index $2e=b$ for odd order greater than one. The final index is $e$ in the other band for even order and $b-e$ in the same band for odd order.
+\end{lemma}
+\begin{proof}
+Index the first band forward and the other backward. We need alternating indices covering each band once, adjacent sums $0,\ldots,2b+\delta-2$, and final reversed-coordinate index $b-1+\delta-e$. Starting at zero, use $0,0,1,1,\ldots$ truncated to order. Reversing both index systems reduces the problem to the lower half. At the even-order center $b=2e+1$ concatenate
+\[
+ (e, e-1,e-1,\ldots,0,0),\qquad (2e,2e,\ldots,e+1,e+1,e).
+\]
+The two halves give sums below and above $2e$ and the join gives $2e$. Otherwise take an even prefix of width $p=e+1$, except use $p=e+2$ when $\delta=1,b=3e+1$. Start the prefix at $e$ and follow by the order of width $b-p$ of the original parity starting at $e$, increasing its indices by $p$. Both orders exist by induction since $e>0$, $2e<b-1+\delta$, and the exceptional adjustment avoids the forbidden midpoint. The join gives $(p-1-e)+(p+e)=2p-1$. The sum intervals and final index follow. Reversing the second coordinate back proves the claim.
+\end{proof}
+\subsection{Exchanging two tails}\label{tails}
+A seed is an $\alpha$-labeled core with a positive path appended at a specified base. Its order includes the path. Complementation exchanges the bands. Inverting both bands individually changes each length $d$ to $n-d$ at order $n$. An inner tree of order $n$ with low port $x$ fits inside an outer tree of cut $c$ with high port $c+x$. Translate the inner by $c$, raise the outer high ranks by $n$ and join the ports. The lengths form consecutive intervals separated by the link of length $n$.
+
+At a low tip $y$ append $2v$ new vertices if $v>y$, or $2v+1$ if $v>2y$. Use Lemma~\ref{path} with an outer path of cut $v$ and ends $v+y,y$ or $v+y,2v-y$. An even extension adds $v$ to old low ranks and preserves high offsets from the cut, keeping the tip low at $y$. Between two inversions it instead keeps old low ranks, increases old high offsets by $v$ and makes the tip low at $y+v$. Taking $v$ at least the old order suffices for this variant.
+
+Take seeds $F,B$ and join their cores at specified vertices $u,w$. We want a single tail at the original base of $F$. Make $u$ and the $F$ tip low, and $w$ high with the $B$ tip low. If the relative sides need changing, orient the tip low, append an odd path with $v$ twice the current order, then complement as needed. This costs a factor at most six. Denote the orders by $f,b$ and low ranks in $F$ by $x_0,y_0$ at $u$ and its tip.
+
+Apply the inverted even extension to $B$ with $v=b+2f$. The high offset $x$ of $w$ is now at least $2f$. Write $b'=3b+4f$. Extend $F$ ordinarily with $v=x-x_0>y_0$, getting order $f'$, then by the inverted operation with $v=f'+3b'$, giving order $f''$. Now $u$ has rank $x$ and the tip has rank $y\ge3b'$. Let the band sizes of $B$ be $l,h'$, its tip rank $t$, and its first tail edge length $d$. Set $p=d+t-h'+y>2t$. Insert $B$ by its tip inside an odd path of cut $p$ with endpoints $p+t,2p-t$. Then insert $F$ by the required link $uw$. Delete the first edge of the $B$ tail and join the $F$ tip to the last endpoint of the outer path. The new length is
+\[
+ (2p-t+b'+f'')-(p+l+y)=d+f'',
+\]
+exactly the deleted length. It crosses the cut. The tail continues backwards through the path and the detached tail. If $M_0$ is the sum of seed orders before preparation, then $b'\le24M_0$, $f'\le54M_0$, $f''\le306M_0$, $p\le354M_0$. Thus the merged order is at most $2048M_0$. A single $\alpha$ tree can start a tail at any vertex within six times its order by an even extension, using one edge for a singleton.
+
+\section*{Guide to the connector proof}
+Read Appendix~\ref{app:polynomial-maximum-connector} first.
+Within each construction the numbered headings, equations and
+parameters are local. The return constructions in Appendix B
+are used with the stride and representatives of Appendix A.
+Only the local switches from the paired turns are required.
+\medskip
+
+\noindent Appendix~\ref{app:polynomial-maximum-connector}\quad A polynomial bound on the longest connector\dotfill\pageref{app:polynomial-maximum-connector}
+
+\noindent Appendix~\ref{app:polynomial-alpha-seed}\quad A polynomial alpha extension at any prescribed vertex\dotfill\pageref{app:polynomial-alpha-seed}
+
+\noindent Appendix~\ref{app:bounded-parents-exceptions}\quad Joining two prepared seeds\dotfill\pageref{app:bounded-parents-exceptions}
+
+\noindent Appendix~\ref{app:multiscale-turns}\quad Residue supply\dotfill\pageref{app:multiscale-turns}
+
+\noindent Appendix~\ref{app:strided-returns}\quad Four blocks and the initial returns\dotfill\pageref{app:strided-returns}
+
+\noindent Appendix~\ref{app:parallel-row-closure}\quad Parallel rows and inventories\dotfill\pageref{app:parallel-row-closure}
+
+\noindent Appendix~\ref{app:staggered-row-closure}\quad Staggered transfers\dotfill\pageref{app:staggered-row-closure}
+
+\noindent Appendix~\ref{app:paired-turns}\quad Paired turns\dotfill\pageref{app:paired-turns}
+\clearpage\appendix
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\raggedright
+\setlength{\emergencystretch}{4em}
+\clearpage\section{The longest connector and its starting tree}
+\subsection{A polynomial bound on the longest connector}\label{app:polynomial-maximum-connector}
+\textbf{Theorem.} Take $r+1$ disjoint alpha-labelable trees of maximum order $n,\allowbreak $ including singletons. Join them as a tree using $r\ge 1$ paths of prescribed positive lengths, with disjoint new interiors and arbitrary attachment vertices in the trees. There is an absolute $C$ such that the resulting tree is graceful if
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $\mathrm{max}$ $L{_{i}}$ $\ge $ $(2r){^{C}}$ $n.$ $(1)$\par\smallskip}
+The other lengths are unrestricted. Once the odd stride $D$ of the construction has been fixed in terms of $r$, our sufficient maximum is $D^{14}n$. The guard intervals reduce the cost of each supply path to $O(D^3)$, permitting the cutoff $D^4n$ below. In particular \textbf{every nongraceful subdivision of a $t$-vertex tree has at most $t^{O(1)}$ vertices}.
+
+We use the \hyperref[app:staggered-row-closure]{staggered construction}~(\ref{app:staggered-row-closure}) for bulk transfers. The main obstacle to using that construction here is the price of reaching a switch. A short connector may be unable to pay even its share of the routing, however large the largest connector is. We place a second possible switch \textbf{before} the routing, with enough range to reach the first switch. For that purpose we need a prescribed order of the rungs and the ability to choose the width after the costs are known.
+
+\subsubsection*{$1.$ Assignment and scale}
+Use an odd multiple $D$ of three, sufficiently large polynomial in $r,\allowbreak $ with $D>1000r.$ We specify the order of these choices in \S{}2. Put
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $q=D/3,\allowbreak $ $a=(D-1)/2,\allowbreak $ $F=a(a+1),\allowbreak $ $L=D{^{4}}$ $n,\allowbreak $ $S=\mathrm{max}$ $L{_{i}}.$\par\smallskip}
+Assume $S\ge D{^{10}}$ $L.$ Keep every connection of length below $L$ unchanged. These connections are called inactive. The remaining $k\ge 1$ are active. In all sums below over connectors use only active ones. Write $T{_{i}}=L{_{i}}/2,\allowbreak $ $T=\sum T{_{i}},\allowbreak $ $\theta {_{i}}=DT{_{i}}/T.$ Lengths count edges. A unit of growth means two new vertices.
+
+Form an auxiliary path on the indices of weight $\theta {_{i}}\ge 20,\allowbreak $ with a longest connector at its root. The remaining indices are children of these heavy indices, with capacity $\mathrm{floor}(\theta {_{i}}/12)$ at each heavy index. There is room since the total capacity is at least $(D-20k)/12-k.$ Write $d{_{i}}$ for the auxiliary degrees. In particular the auxiliary tree can be unrelated to the order in which the connections occur in the original problem.
+
+Working from the leaves upwards, put $z{_{i}}=\theta {_{i}}-\sum (6-\beta {_{j}}),\allowbreak $ where the sum runs over the children $j.$ At each nonroot use
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $n{_{i}}=\mathrm{max}(0,\allowbreak \mathrm{floor}((z{_{i}}-1)/2)),\allowbreak $ $\beta {_{i}}=z{_{i}}-2n{_{i}}.$\par\smallskip}
+Thus $0<\beta {_{i}}<3.$ At a heavy index $z{_{i}}\ge \theta {_{i}}-6(\theta {_{i}}/12+1)\ge 4,\allowbreak $ so $\beta {_{i}}<1$ is possible only at a light leaf with $n{_{i}}=0.$ At the root put $n{_{i}}=(z{_{i}}-1)/2.$ This is a nonnegative integer since summing gives
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $D=1+2\sum n{_{i}}+6(k-1).$ $(2)$\par\smallskip}
+Use the pairs of opposite nonzero residues modulo $D,\allowbreak $ indexed by $f(j)=\mathrm{min}(j,\allowbreak D-j)$ for $1\le j<D.$ Choose one representative $j$ of each pair. The following $k-1$ triples must be representatives, assigned bijectively to the nonroots,
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $A=s,\allowbreak $ $B=s+q,\allowbreak $ $C=s+2q,\allowbreak $ $2\le s\le k.$\par\smallskip}
+They are disjoint even up to sign, since their residues modulo $q$ lie between $2$ and $k<q/2.$ Also choose $1$ as a representative. The other choices are arbitrary. A nonroot owns returns $A,\allowbreak C$ of its triple and its parent owns $B.$ Each index also owns $n{_{i}}$ whole returns. The root gets a separate anchor labeled $0.$ Equation $(2)$ accounts for all a pairs.
+
+\subsubsection*{$2.$ A small charge before the first switch}
+We need the input to \hyperref[app:parallel-row-closure]{parallel closure \S{}\S{}1--2}~(\ref{app:parallel-row-closure}) with the representatives $j$ above in place of the usual $1,\allowbreak \ldots ,\allowbreak a.$ First build a graceful starting tree in which only the active lengths have changed, to $B{_{i}}$ satisfying
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $B{_{i}}$ $\equiv $ $L{_{i}}-2d{_{i}}$ (mod $4),\allowbreak $ $\sum (L{_{i}}-B{_{i}})$ $\equiv $ $0$ (mod $4D).$ $(3)$\par\smallskip}
+On the connector owning $j,\allowbreak $ mark an internal edge with labels $X{_{j}}<Y{_{j}}$ both congruent to $F-j$ modulo $D.$ Require $X{_{0}}\ge F.$ All marked edges in one connector must be traversed in the same direction of label increase along it.
+
+On every active connection insert the path of
+Appendix~\ref{app:multiscale-turns}. Its interior witnesses meet the
+lower-rank constraint even after both bands have been transformed.
+Distinct marks request distinct residues, so their witnesses are
+distinct and all face the same way on a connector.
+
+On a nonroot put up to three additional singletons to achieve $(3)$ individually, with all joins by single edges. On the root connection leave the connection open after the supply path. Put every nonempty inactive path interior in one alpha piece, using its original single edges to the ends. There are now two trees partitioned into $O(r)$ alpha pieces of maximum order at most $L$ once $D$ is sufficiently large. At the exposed vertices use \hyperref[app:polynomial-alpha-seed]{polynomial alpha seeds \S{}6}~(\ref{app:polynomial-alpha-seed}). All interpiece edges remain single edges, and the original classes of the supply paths have the required affine transformations. Join the two seeds by the \hyperref[app:bounded-parents-exceptions]{single connector operation}~(\ref{app:bounded-parents-exceptions}), choosing parity and increasing its integer length parameter by at most $2D-1$ above the lower bound to meet the total congruence. Since $\sum d{_{i}}=2(k-1),\allowbreak $ this gives the individual congruence for the root too. The extra cost is at most a constant times the seed orders plus $O(D).$ In particular the starting number of edges $M$ satisfies
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $M$ $\le $ $P(r)L,\allowbreak $ $B{_{i}}=O(D{^{3}})$ $\mathrm{for}$ $i$ $\mathrm{other}$ $\mathrm{than}$ $\mathrm{the}$ root, $(4)$\par\smallskip}
+for an absolute polynomial $P$ independent of $D.$ The possibly large last connection is on the longest path.
+
+Choose $D$ now, before the active set or the seed is determined. For compatibility with all row modules one can take the next $D=15t$ with $\mathrm{gcd}(t,\allowbreak 30)=1$ above a sufficiently large absolute constant times $P(r)+r+1.$ The bound $(4)$ used only the uniform piece count, so it applies with this choice. In particular any of the finitely many bounds $O(M/D+D)$ below can be made $\le L/1000$ by this choice, as can all the nonroot $B{_{i}}.$ We may assume $D$ exceeds an absolute constant throughout. The hypothesis $S\ge D{^{10}}$ $L$ follows from $(1)$ for a sufficiently large absolute $C.$
+
+\subsubsection*{$3.$ Two available positions for each switch}
+We specify the rows and directions in detail. Use
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $W=\sum (L{_{i}}-B{_{i}})/2,\allowbreak $ $s{_{0}}=(K+1)D-1-2F,\allowbreak $ $P{_{0}}=s{_{0}}+F,\allowbreak $\par\smallskip}
+with $K$ the least nonnegative even integer making $s{_{0}}>X{_{0}}.$ Translate the starting tree by $W$ and use the two bands $U{_{t}}=W-1-t$ and $V{_{t}}=W+M+1+t$ for $0\le t<W.$ A cross edge has length $M+2$ plus the sum of indices. The prefix occupies $[0,\allowbreak s{_{0}})$ and the inner returns $[s{_{0}},\allowbreak P{_{0}}).$ The rows from $P{_{0}}$ have positions $P{_{0}}+j+Dt.$
+
+Use \hyperref[app:parallel-row-closure]{parallel closure \S{}2}~(\ref{app:parallel-row-closure}) with
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $x{_{0}}=(X{_{0}}-F)/D,\allowbreak $ $x=x{_{0}}+K,\allowbreak $ $y=(Y{_{0}}+P{_{0}}+1)/D-1,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $u{_{j}}=(X{_{j}}+P{_{0}}+j+1)/D-1,\allowbreak $ $v{_{j}}=(Y{_{j}}+P{_{0}}+j+1)/D-1.$\par\smallskip}
+For every representative $j$ use \textbf{row $j$ itself} as the active row and $D-j$ as the ordinary row. Orient the inner return of index $f(j)$ with $U$ end at $P{_{0}}-D+j,\allowbreak $ $V$ end at $P{_{0}}-j.$ This is possible by side exchange. Only $j$ in the row arithmetic changes when choosing the larger representative. The inner return still takes $2f(j)$ units. The path from old $X{_{j}}$ goes through the first two blocks of row $j,\allowbreak $ the inner return and the ordinary row. The path from old $Y{_{j}}$ uses the last block of row $j.$ At the first cut after $h{_{0}}$ positions per row the ordinary tip is on $V$ and the active tip on $U.$ A tip with offset $a{_{i}}$ at a cut $Q$ means its index is $Q-D+i-Da{_{i}}.$
+
+Choose a common even $e=2(1+K+\mathrm{max}$ $v{_{j}}).$ In the block formulas of that section take the positive parameter $Z{_{j}}=e/2-v{_{j}},\allowbreak $ with an additional $t$ in $[0,\allowbreak D-1]$ allowed at $j=1$ only. Put
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $a{_{0}}=x{_{0}},\allowbreak $ $a{_{j}}=2(Z{_{j}}+v{_{j}}),\allowbreak $ $a{_{D-j}}=0,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $h{_{0}}=2$ $\mathrm{max}{_{i}}$ $a{_{i}}+1,\allowbreak $ $\sigma =\sum a{_{i}},\allowbreak $ $\delta =\sigma -x.$\par\smallskip}
+Then $h{_{0}}>2Z{_{j}}+v{_{j}}+a{_{j}},\allowbreak $ as required for the last block. Also $\delta \ge 0$ is even. All of $K,\allowbreak x{_{0}},\allowbreak x,\allowbreak y,\allowbreak u{_{j}},\allowbreak v{_{j}},\allowbreak e,\allowbreak h{_{0}}$ are $O(M/D+D),\allowbreak $ and $\sigma =O(M+D{^{2}}).$ In particular $e$ and $h{_{0}}$ are at most $L/1000.$ The value $t$ will be determined independently of the next width.
+
+Insert a first region of width $E$ per row, a large multiple of $e+2$ to be chosen. Continue straight with the same offsets. Ordinary rows take successive rungs $U,\allowbreak V$ in order $0,\allowbreak \ldots ,\allowbreak E-1.$ For active rows of the triples use rungs $V,\allowbreak U$ with the following order within each consecutive group of $e+2,\allowbreak $ translated to that group,
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $e,\allowbreak $ $e+1,\allowbreak $ $e-2,\allowbreak $ $e-1,\allowbreak $ $\ldots ,\allowbreak $ $0,\allowbreak $ $1.$ $(5)$\par\smallskip}
+This is the even path of entry $e$ and exit $E-1-e.$ Indeed the rungs give the even sums. The jumps within ascending pairs give $1$ mod $4$ locally and the jumps between pairs give $3$ mod $4,\allowbreak $ covering all odd sums of the group. The jump at a boundary $b$ gives $2b-1.$ All other rows use ordinary even path orders with the required entry, possible for $E>\mathrm{max}$ $a{_{i}}.$ Thus the tips at the new cut have unchanged names, sides and offsets.
+
+\subsubsection*{$4.$ Routing, final width and inventories}
+Concentrate the offsets at zero by paying from $i$ to $i-1$ for $i=D-1,\allowbreak \ldots ,\allowbreak 1$ in order, sending the entire current offset each time. Use \hyperref[app:staggered-row-closure]{staggered transfers \S{}\S{}1--2}~(\ref{app:staggered-row-closure}). There is \textbf{no final permutation}. Every payment restores the names, so the subsequent outer returns will match the unaltered choice of representatives. Each unit paid costs $2$ modulo $D$ in the sum of the cut rotations. Thus their sum modulo $D$ is $2\sum i$ $a{_{i}},\allowbreak $ where $i$ is the initial row name. Adding $t$ at $Z{_{1}}$ changes this by $4t,\allowbreak $ allowing zero modulo $D.$ If necessary add the identity step of rotation $D$ to make the sum zero modulo $2D.$
+
+Write DQ for the total width used by this routing, and $R{_{i}}$ for the number of units taken by the path starting in row $i.$ A sweep costs $O(D{^{2}})$ steps each of width $O(D(\sigma +1)),\allowbreak $ so
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $Q=O(D{^{2}}(M+D{^{2}})),\allowbreak $ $\sum R{_{i}}=DQ.$\par\smallskip}
+The parity calculation of \hyperref[app:parallel-row-closure]{parallel closure \S{}3}~(\ref{app:parallel-row-closure}) gives $R{_{j}}+R{_{D-j}}$ even. In fact each is congruent to $Q$ modulo two, since the nonzero row offsets before and after the sweep are even. The staggered heights in a bulk payment differ by even numbers. All of these choices are independent of $E.$ The resulting row-zero tip has offset $\sigma $ and every other tip has offset zero.
+
+Let $w{_{0}}$ be the smaller even integer strictly above $h{_{0}}+Q.$ Put
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $h=h{_{0}}+E+Q,\allowbreak $ $w=w{_{0}}+E,\allowbreak $ $m=W/D-K-w,\allowbreak $ $2H=w+m.$\par\smallskip}
+These are integers, with $m$ even by $(3).$ We will check below that
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $m$ $\ge $ $200(h+\sigma +y+10).$ $(6)$\par\smallskip}
+Here we use the central closure in \hyperref[app:parallel-row-closure]{parallel closure \S{}\S{}4--5}~(\ref{app:parallel-row-closure}) with $h$ in place of its h'.  Only the combined width $w+m$ is needed for the central path. Specifically, choose $.79H\le A{}^{\prime}\le .81H$ with $A{}^{\prime}+y+1$ even, put $B{}^{\prime}=H+x+\delta /2+1$ and $C{}^{\prime}=(A{}^{\prime}+2H+y+1)/2.$ Then $2H-C{}^{\prime}-h>\sigma ,\allowbreak $ and the same three outputs $C{}^{\prime}+x+\delta -A{}^{\prime},\allowbreak $ $H+y+\delta /2$ and $H+x+\delta /2$ are in $[0,\allowbreak A{}^{\prime}),\allowbreak $ $[B{}^{\prime},\allowbreak C{}^{\prime})$ and $[A{}^{\prime},\allowbreak B{}^{\prime})$ respectively by $(6)$ and $y\ge x+1.$ The last two restore the anchor difference. Each nonzero row needs just $w-1-h\in \{0,\allowbreak 1\}$ further straight units with zero entry before the outside advances. If this is zero use the existing tip. The total identity is $W=s{_{0}}+2F+D(w+m-1)+1.$
+
+In outside coordinates $W-1-t$ orient each outer return of index $f(j)$ with $U$ end at $F-D+j,\allowbreak $ $V$ end at $F-j.$ Advance both ends by $m$ rungs with stride $D.$ The outside $U$ end in residue $j$ meets the ordinary row $D-j,\allowbreak $ and the $V$ end in residue $D-j$ meets the active row $j.$ Thus before switching each mark has been replaced by a single path from $X{_{j}}$ to $Y{_{j}}.$ The unchanged sum verification is \hyperref[app:parallel-row-closure]{parallel closure \S{}5}~(\ref{app:parallel-row-closure}). The two new operations used here, $(5)$ and the staggered transfers, preserve the complete sum set at their cuts. Hence all new lengths occur once, and all removed old lengths are restored.
+
+Separate a variable charge $m$ for the anchor and $2m$ for each noncentral return. Before switching, the fixed charge in units on return $j$ is
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $2f(j)$ $+$ $2h{_{0}}$ $+$ $2E$ $+$ $\rho {_{j}}$ $+$ $2f(j),\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $\rho {_{j}}=R{_{j}}+R{_{D-j}}+2(w-1-h).$ $(7)$\par\smallskip}
+These terms are the inner return, initial rows, first region, routing and final straight pieces, and outer return respectively. The initial rows are shared between the two ends of the mark but all their vertices are counted. The anchor fixed charge is $s{_{0}}+h{_{0}}+E+R{_{0}}+(w-h),\allowbreak $ nonnegative and even by total parity. All fixed contributions remain nonnegative on formally removing the $E$ terms.
+
+For each triple charge the three \textbf{outer} returns of sizes $2f(j)$ entirely to the parent. Call $G{_{i}}$ the resulting fixed charges at connector $i$ plus $B{_{i}}/2.$ Then $G{_{i}}-B{_{i}}/2$ is a nonnegative even integer. We have
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $G=\sum G{_{i}}=T-Dm=G{_{0}}+DE,\allowbreak $ $G{_{0}}=\sum B{_{i}}/2+D(K+w{_{0}})=O(D{^{3}}(M+D{^{2}})).$\par\smallskip}
+Here $G{_{0}}$ is a total at $E=0,\allowbreak $ not an individual connector. It bounds every sum of the fixed terms with $E$ removed.
+
+Set $R=D{^{5}}$ $L.$ Since $P(r)\le D$, the bound on $G_0$ is $O(D^4L)$, absorbed by $R$ for large $D$. Also $Q=O(D^3 L)$ for the routing width per row, so $h=O(DR)$ after the choice below. We have $G{_{0}}\le R$ by $(4)$ and the choice of $D.$ Choose a multiple $E$ of $e+2$ such that
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $R$ $\le $ $E$ $\le $ $100DR,\allowbreak $ $|T{_{i}}-4E|>10R$ $\mathrm{for}$ $\mathrm{every}$ $i.$ $(8)$\par\smallskip}
+Indeed take the first multiple at or above $R$ and then $k$ further candidates spaced by the first multiple at or above $6R.$ Each exclusion removes at most one candidate since the forbidden interval has length $5R.$ All candidates fit the upper bound. Now $G\le R+100D{^{2}}R$ and $T\ge S/2\ge D{^{10}}$ $L/2.$ Thus $m=(T-G)/D\ge S/(3D)$ for large $D,\allowbreak $ giving $(6)$ and $m\ge 10(G+R+10).$ This also verifies that the outer advances are available at the required width.
+
+\subsubsection*{$5.$ The two switches}
+For one triple, the \textbf{late} choice is \hyperref[app:paired-turns]{paired turns \S{}2}~(\ref{app:paired-turns}) in the outside advances, giving the child any odd $c$ in $[5,\allowbreak 4m-3]$ and the parent $6m-c,\allowbreak $ with fixed charges as above.
+
+For the \textbf{early} choice use instead the first region of width $E,\allowbreak $ measuring the coordinate of band index $v$ as
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $P{_{0}}+D(h{_{0}}+E)-v.$\par\smallskip}
+Positive direction is towards the starting tree. Ordinary row $D-j$ at rung $x$ now has coordinate $D(E-1-x)+j$ and its rungs are traversed $V$ to $U$ in this direction. Active row $j$ at rung $x$ has coordinate $D(E-1-x)+D-j$ and its rungs are traversed $U$ to $V.$ Thus the first triple is $A,\allowbreak B,\allowbreak C$ on ordinary rows and the second is $C*,\allowbreak B*,\allowbreak A*$ on active rows, where * takes opposite residues. Consecutive rungs need be consecutive in \textbf{coordinate} only for the two rungs at the chosen change.
+
+Choose an outward path index $l$ from $0$ to $E-2$ on the ordinary rows and an even outward path index $i$ from $0$ to $E-2$ on the active rows. The ordinary pair there is $l,\allowbreak l+1.$ If $p$ is the permutation $(5)$ on $[0,\allowbreak E),\allowbreak $ the active pair is $p(i),\allowbreak p(i)+1.$ In reversed coordinates both are increasing by $D$ in traversal order. On $A,\allowbreak B,\allowbreak C$ at the first of these reversed rungs use the replacement
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $U{_{0}}V{_{3}},\allowbreak $ $U{_{1}}V{_{4}},\allowbreak $ $U{_{2}}V{_{2}}$ $\to $ $U{_{0}}V{_{4}},\allowbreak $ $U{_{1}}V{_{2}},\allowbreak $ $U{_{2}}V{_{3}},\allowbreak $\par\smallskip}
+where indices are relative to that rung on $A,\allowbreak $ in steps of $q.$ Use the same change with sides exchanged on $C*,\allowbreak B*,\allowbreak A*$ at its chosen pair. The sums on either side are $3,\allowbreak 4,\allowbreak 5,\allowbreak $ so reflection, translation and scaling preserve the equality of length sets.
+
+To see the reconnection, call the parts towards the outside the beginnings and those towards the starting tree the ends. In the first triple beginning A joins end $B,\allowbreak $ beginning $B$ joins beginning $C,\allowbreak $ and end $C$ joins end $A.$ In the second, beginning $C*$ joins end $B*,\allowbreak $ beginning $B*$ joins beginning $A*,\allowbreak $ and end $A*$ joins end $C*.$ Before these changes each beginning is continued to its partner through its own fixed route and outer return. Consequently the path joining the $B$ ends runs through beginnings $A,\allowbreak A*,\allowbreak B*,\allowbreak B,\allowbreak C,\allowbreak C*,\allowbreak $ using all of them. The other paths join the two ordinary $A,\allowbreak C$ ends and the two active $A,\allowbreak C$ ends. The same trace applies to the late choice with beginnings towards the outer returns.
+
+The ordinary ends retained by the child in the first region have $2(l+1)$ and $2(l+2)-1$ vertices, by counting from the changed jumps and the changed rung. The active ends have the analogous counts with $i.$ Thus the child's share in this region in units is
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $c=2i+2l+5.$\par\smallskip}
+This covers every odd number in $[5,\allowbreak 4E-3]$ because the intervals $[i,\allowbreak i+E-2]$ for even $i$ cover $[0,\allowbreak 2E-4]$ when $E\ge 4.$ The child also keeps its two inner returns and all their initial rows. Its total growth from the two marks is precisely
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $P{_{i}}+c,\allowbreak $ $P{_{i}}=4h{_{0}}+2(f(A)+f(C)).$ $(9)$\par\smallskip}
+The parent takes the rest of the triple, including \textbf{all} its routing and outside advances. Compared with the fixed accounting in $(7),\allowbreak $ this implements a net variable share
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $x{_{i}}=c-4E-\rho {_{A}}-\rho {_{C}}$ $(10)$\par\smallskip}
+for the child and $6m-x{_{i}}$ for its parent. In particular a negative $x{_{i}}$ is allowed.
+
+Both changes connect the $X$ ends of A and $C$ to one another and the $Y$ ends to one another. The original marks are internal edges traversed in the same increasing direction on the same connector. Joining like ends therefore reverses the section between them and leaves one path with the original endpoints. The $B$ ends still connect to each other. Every connector has at most one pair of marks whose like ends are joined. Other marks on that connector are simply replaced by paths, whether inside or outside the reversed section. This proves simultaneous connectivity without any disjointness assumption on the original attachment vertices.
+
+\subsubsection*{$6.$ Exact lengths}
+For each nonroot $i$ with auxiliary subtree $I{_{i}}$ request the net share
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $x{_{i}}=\beta {_{i}}$ $m$ $+$ $\sum {_{j\,\mathrm{in}\,I{_{i}}}}(T{_{j}}-G{_{j}}-\theta {_{j}}$ $m).$ $(11)$\par\smallskip}
+The sum of ideal shares $\theta {_{j}}$ $m$ over this subtree consists of $\beta {_{i}}$ $m,\allowbreak $ whole returns of $2m$ and whole internal triples of $6m.$ Thus $x{_{i}}$ is an integer with parity $\sum {_{j\,\mathrm{in}\,I{_{i}}}}$ $d{_{j}}$ modulo two by $(3)$ and fixed-charge parity. This parity is odd since there is just one edge leaving the subtree. Also $|x{_{i}}-\beta {_{i}}$ $m|\le G,\allowbreak $ since $T{_{j}}-\theta {_{j}}$ $m=T{_{j}}$ $G/T.$
+
+If $\beta {_{i}}\ge 1$ then $5\le x{_{i}}\le 4m-3.$ Use a late switch. Otherwise $i$ is a leaf with no whole returns, and $x{_{i}}=T{_{i}}-G{_{i}},\allowbreak $ where
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $G{_{i}}=B{_{i}}/2+P{_{i}}+4E+\rho {_{A}}+\rho {_{C}}.$\par\smallskip}
+For $T{_{i}}>4E+10R$ we have $x{_{i}}\ge 5$ by $G{_{0}}\le R,\allowbreak $ and the same upper bound applies. Again use a late switch. In the remaining case $(8)$ gives $T{_{i}}<4E-10R.$ Use an early switch with
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $c=T{_{i}}-B{_{i}}/2-P{_{i}}.$\par\smallskip}
+This is odd by $(10)\text{--}(11),\allowbreak $ is at most $4E-3,\allowbreak $ and is at least $5$ since $T{_{i}}\ge L/2,\allowbreak $ $B{_{i}},\allowbreak h{_{0}}\le L/1000$ and $f\le D/2.$ Equation $(10)$ gives exactly $(11).$
+
+Summing fixed charges, whole returns and triples on each subtree now gives $\sum T{_{j}}$ there. Subtract the equations of the child subtrees to obtain the prescribed length at each connector, with the root equation following from the total. Both inventories were already checked, so this proves $(1).$
+
+
+\clearpage
+\subsection{A polynomial alpha extension at any prescribed vertex}\label{app:polynomial-alpha-seed}
+\textbf{Theorem.} Suppose a tree of order $n$ is partitioned into $m$ connected alpha-labelable pieces, singletons allowed. For every prescribed vertex $r,\allowbreak $ appending a single path at $r$ of any length at least
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $(2m){^{C}}$ $n$\par\smallskip}
+gives an alpha-labelable tree, for an absolute $C.$ The original edges are kept, including \textbf{every single edge between pieces}. In particular every rooted tree has such an extension of polynomial order, by using singleton pieces.
+
+The corresponding result for a path joining arbitrary specified vertices of two disjoint trees holds with the same form of bound, with total piece count and total order. A proof is given in \S{}7. This improves the exponential dependence in Section~\ref{tails} while using that merge in the recursion. All joins in the recursion are exact single edges. The order can still be very large.
+
+We use a seed to mean an alpha labeling of a given tree with a positive auxiliary path at a specified vertex. The original tree is its core. Our main step joins a group of daughter cores to a central core by the requested edges, gathering \textbf{all} auxiliary vertices onto the central auxiliary path.
+
+\subsubsection*{$1.$ Coordinates and a detached path}
+Write $U{_{i}}$ for the low class in decreasing label order, and $V{_{j}}$ for the high class in increasing order. An edge has length $i+j+1.$ A block with $l$ low and $h$ high positions uses sums $0,\allowbreak \ldots ,\allowbreak l+h-2$ when alpha labeled in its own coordinates. Translating its classes adds the sum of the translations. On two equal bands of size $w$ we use the even path order from $V$ at $e$ to $U$ at $w-1-e$ for any $0\le e<w.$ Call $e$ the deficit of the $U$ end measured from the far end of its band.
+
+Prepare each daughter as follows, with the vertex to be joined called its host. The host must be high. In a nonsingleton core take a seed based at a neighbor of the host, oriented with the base low. Make the tail tip low too, by an odd extension if necessary, at constant cost as in Section~\ref{tails}. Remove the first edge of the tail. This leaves an alpha-labeled core and detached path in the sense that together they fill the block with exactly one missing sum. The core itself need not have an alpha labeling on consecutive ranks. For a singleton use a block of sizes $1,\allowbreak 2$ with host $V{_{0}}$ and separate path $V{_{1}},\allowbreak U{_{0}},\allowbreak $ missing sum zero.
+
+Use data
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $l,\allowbreak h$ $\mathrm{class}$ sizes,\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $w,\allowbreak v$ $V$ $\mathrm{indices}$ $\mathrm{of}$ $\mathrm{the}$ $\mathrm{host}$ $\mathrm{and}$ $\mathrm{the}$ $\mathrm{first}$ $\mathrm{detached}$ vertex,\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $y$ $\mathrm{deficit}$ $\mathrm{of}$ $\mathrm{the}$ $\mathrm{detached}$ $U$ tip,\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $d$ $\mathrm{missing}$ sum.\par\smallskip}
+Let $K\ge 2$ bound all prepared orders. Starting with this data one can construct a larger block with parameters $a\ge K$ and $t\ge 1.$ Its low size $N$ can be any integer $\ge 2(t+d+y+3a+2),\allowbreak $ its high size is $N+h-l.$ Its new data are
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $\mathrm{host}$ $V$ $\mathrm{index}$ $t+a+w,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $\mathrm{detached}$ $V$ $\mathrm{start}$ $t+a+v,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $\mathrm{detached}$ $U$ $\mathrm{end}$ $\mathrm{deficit}$ $t+d+y+3a+1,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $\mathrm{missing}$ $\mathrm{sum}$ $2t-1.$ $(1)$\par\smallskip}
+Here are the operations.
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}Shift the block up by a in both coordinates, and extend its path through the new prefix of width $a.$ The old $U$ tip has index $a+l-1-y.$ Use sum $2a-1$ to enter $V$ at $a-l+y,\allowbreak $ ending at $U$ of index $l-1-y.$ The deficit is $y+a$ and the hole is $d+2a.$
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}Extend at the far end to low size $J=d+y+3a+2.$ Whenever we append equal intervals at the far end we use the separating sum (current total order minus one) to enter $V$ at the local deficit of the $U$ tip. The new width $J-l-a$ exceeds $y+a.$ Thus the deficit is unchanged.
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}Shift up by $t$ on each side. From the $U$ tip at $t+J-1-y-a$ use the \textbf{shifted missing sum} $2t+d+2a$ to reach $V$ at $t-1.$ The path in this prefix ends at $U{_{0}}.$ Its separating sum $2t-1$ is now missing.
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}Extend from $U{_{0}}$ through the remaining equal intervals of size $N-t-J.$ Their width exceeds the current deficit $t+J-1,\allowbreak $ which remains the final deficit.
+
+This proves $(1),\allowbreak $ including the singleton case. The ability to vary the missing sum while placing the host at a chosen coordinate is used below.
+
+\subsubsection*{$2.$ A path through the blocks}
+Take a positive multiple $k$ of four daughters whose central hosts are all on one side. Make those hosts and the central tip low, with $K$ also bounding the prepared central order. Orient the central tip low. If the hosts are high, first
+extend that tip by an odd path using twice the current order as
+the smaller width, then complement. The hosts and the new tip are
+now low. This costs a factor at most six. For each daughter the
+choice of a base adjacent to its host in local Section 1 puts the
+host on the opposite side to its base. An odd extension if necessary
+makes the tip agree with the base. No prescribed residue for a
+variable joining path is needed. We use
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $R=2k+3,\allowbreak $ $T=k{^{2}}+3k+4$\par\smallskip}
+and blocks numbered $1,\allowbreak \ldots ,\allowbreak T$ after the central seed, numbered $0.$ Daughter $i,\allowbreak $ for $i=2,\allowbreak \ldots ,\allowbreak k+1,\allowbreak $ occupies block $2i+1.$ All other blocks are ordinary even paths. The actual central host may be different for every daughter.
+
+We specify an order of the blocks by giving edges between their numbers. Put $\mu (i)=i+1$ for $i$ even and $i-1$ for $i$ odd. The special edges are
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $2(2\mu (i)-i)$ $\mathrm{to}$ $2i+1,\allowbreak $ $2\le i\le k+1.$\par\smallskip}
+The remaining edges are regular. First use
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $0$ $\mathrm{to}$ $1,\allowbreak $ $1$ $\mathrm{to}$ $2,\allowbreak $ $3$ $\mathrm{to}$ $R-1,\allowbreak $ $3$ $\mathrm{to}$ $R+1,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $r$ $\mathrm{to}$ $r+R-2$ $\mathrm{for}$ $4\le r\le R.$\par\smallskip}
+This leaves an interval of pending ends $[A,\allowbreak B]=[R+2,\allowbreak 2R-2].$ At each stage join A to $B,\allowbreak $ and join every $A<r<B$ to $r+B-A.$ The new pending interval is $[B+1,\allowbreak 2B-A-1].$ Repeat through the two-element interval. These intervals have sizes $2k,\allowbreak 2k-2,\allowbreak \ldots ,\allowbreak 2.$ The last index is $2R-2+k(k-1)=T.$
+
+\textbf{Checks on this order.} The regular edge sums are $1,\allowbreak 3$ and $R+2,\allowbreak R+4,\allowbreak \ldots ,\allowbreak 2T-1,\allowbreak $ each once. Indeed the first advances go through sum $3R-2.$ Each following stage supplies $A+B,\allowbreak A+B+2,\allowbreak \ldots ,\allowbreak 3B-A-2,\allowbreak $ with the final sum $A+B$ alone for size two (the formula gives the same value). Thus the regular edges use exactly the gap numbers $(\mathrm{sum}-1)/2$ in $[0,\allowbreak T-1]$ except $2,\allowbreak \ldots ,\allowbreak k+1.$
+
+Each stage pairs the outer two pending positions and carries the interior forward in order. Consequently the regular routes pair the original $r$ in $[4,\allowbreak R]$ with $R+4-r.$ Start at block $0.$ The order of daughter indices encountered is the following concatenation, taking the indicated pairs in order of increasing $j$ from $0$ to $k/4-1$ in each line.
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $(4j+3,\allowbreak $ $k-4j-2)$\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $(k-4j,\allowbreak $ $4j+5)$\par\smallskip}
+Indeed $2$ leads to $7,\allowbreak $ the block of daughter $3.$ From $i$ the ordinary route reaches $2(k+3-i).$ For odd $i$ other than $k+1$ the next daughter is $k+1-i.$ For even $i$ other than $2$ it is $k+5-i.$ At $i=2$ the route continues through $3$ to $R+1,\allowbreak $ leading to daughter $k.$ The final daughter $k+1$ leads to block $4,\allowbreak $ where we stop. The displayed list visits every daughter once. The pair description then accounts for all ordinary blocks, including the two extra edges at $3.$ In particular the order is a \textbf{single path}. All special edges are traversed in the indicated direction.
+
+\subsubsection*{$3.$ The equations}
+Place the blocks consecutively in numerical order on each side. Write $L{_{j}},\allowbreak H{_{j}}$ for the cumulative low and high sizes after block $j$ excluding the central seed, with $L{_{0}}=H{_{0}}=0.$ Let $D{_{j}}=H{_{j}}-L{_{j}},\allowbreak $ known from the daughters since the ordinary blocks are balanced. We have $|D{_{j}}|\le kK.$ Let $c,\allowbreak g$ be the central sizes. A path leaving a block $b$ uses its $U$ end at index $c+L{_{b}}-1-e,\allowbreak $ with deficit $e.$ At $b=0$ this is the central tip, whose deficit equals its actual low rank.
+
+For a regular transition $b$ to $z$ put $j=(b+z-1)/2.$ Use gap sum $c+g-1+L{_{j}}+H{_{j}}.$ Block $z$ is ordinary, and the entry on $V$ and outgoing deficit there are both
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $e$ $+$ $L{_{j}}+H{_{j}}-L{_{b}}-H{_{z-1}}.$ $(2)$\par\smallskip}
+Use the reserved gap $i$ to join the central host of actual low rank $p{_{i}}$ directly to the host of daughter $i.$ The required local $V$ coordinate is
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $E{_{i}}$ $=$ $p{_{i}}+L{_{i}}+H{_{i}}-H{_{2i}}.$\par\smallskip}
+In $(1)$ use a common a and $t{_{i}}=E{_{i}}-w{_{i}}-a.$ The detached path now starts at $V$ coordinate $v{}^{\prime}{_{i}}=t{_{i}}+a+v{_{i}}$ and ends with deficit
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $b{_{i}}$ $=$ $t{_{i}}+d{_{i}}+y{_{i}}+3a+1.$\par\smallskip}
+Write $j=\mu (i)$ and $r=2(2j-i).$ The special transition from block $r$ to daughter $i$ must restore the missing sum of daughter $j.$ The required outgoing deficit at $r$ is therefore
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $q{_{i}}$ $=$ $L{_{r}}+H{_{2i}}+v{}^{\prime}{_{i}}-L{_{2j}}-H{_{2j}}-2t{_{j}}.$ $(3)$\par\smallskip}
+Indeed the hole in that block is $c+g+L{_{2j}}+H{_{2j}}+2t{_{j}}-1.$ The map $\mu $ is a permutation. If the deficits agree, the path through the blocks uses exactly the missing sums, and only the direct single edges connect the cores. Every other vertex is on the continuation of the central tail.
+
+\subsubsection*{$4.$ A choice of widths}
+Set
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $B=10000$ $k{^{6}}$ $K,\allowbreak $ $W=100$ $k$ $B,\allowbreak $ $a=3B/4,\allowbreak $ $P=R+1,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $f(j)=(B/k)$ $[(j-P-k/2){_{+}}$ $+$ $(j-P-3k/2){_{+}}],\allowbreak $\par\smallskip}
+where $x{_{+}}=\mathrm{max}(0,\allowbreak x).$ Initially for $1\le j\le T$ use
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $L{_{j}}=jW+B+f(j),\allowbreak $ $H{_{j}}=L{_{j}}+D{_{j}}.$\par\smallskip}
+Later we adjust both counts by the same integers at cuts $j>P.$ Thus the hosts, the special transitions and $(1)$ are unaffected. For all daughters $E{_{i}}$ differs from $B$ by at most $4kK$ and $t{_{i}}$ differs from $B/4$ by at most $5kK.$ In particular $t{_{i}}\ge 1.$ The $b{_{i}}$ differ from $5B/2$ by at most $10kK,\allowbreak $ while $(3)$ differs from $B/2$ by at most $25kK,\allowbreak $ by cancellation of the $W$ and $B$ terms in the four counts. The first regular transitions $0$ to $1$ to $2$ preserve the deficit exactly since their two cut indices coincide at each step. Give the central tip actual rank $q{_{3}}$ by an inverted even extension of parameter $q{_{3}}$ minus its previous rank. This is possible since the parameter exceeds $K.$ It does not change any central host rank. The sizes $c,\allowbreak g$ used above are the resulting sizes.
+
+Call the regular part from each daughter up to the next special edge $(\mathrm{or}$ the final block $4)$ a route. On each step of a route $(2)$ changes the deficit by $D{_{j}}-D{_{z-1}}$ minus the nonnegative quantity
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $f(b)+f(z-1)-2f(j).$ $(4)$\par\smallskip}
+We claim the sum of $(4)$ on \textbf{every} route is exactly $2B.$ The two edges at block $3$ contribute zero. Here is the full computation for the pending intervals.
+
+Translate the horizontal coordinate by $P.$ Take a pair of initial r's, write $r=4+u$ so they correspond to $u$ and $2k-1-u.$ The odd $u$ goes up the route from the daughter and the even $u$ goes down to its partner. Define
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $G(x)=(x-k/2){_{+}}$ $+$ $(x-3k/2){_{+}}.$\par\smallskip}
+In units $B/k$ the first jumps to and from the initial pending interval have midpoint coordinates $u-k.$ Their far arguments in $(4)$ are $u$ for odd $u$ and $u+1$ for even $u.$ The other arguments are nonpositive. In the next jumps the near arguments are $u+1$ for odd $u$ and $u$ for even $u.$ The far arguments are $u+2k-1$ for odd $u$ and $u+2k$ for even $u.$ The midpoints are $u+k.$ All subsequent contributions vanish since $G$ is affine beyond $3k/2.$ For the very first pair $(u=0$ and $2k-1)$ the two next jumps are replaced by the one edge across the interval, of midpoint $k.$ This gives the same calculation, since $G$ is affine from $2k$ onwards and $G(4k-2)+G(2k)=2G(3k-1).$
+
+The far arguments on the next jumps contribute $8k-4$ together. The rest for each $u$ is
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $G(u)+G(u+1)-2G(u-k)-2G(u+k)$\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $=$ $G(u+1)-G(u)-2u-k.$\par\smallskip}
+The two first differences add to $2$ since $u$ and $2k-1-u$ are reflected. The pair total is $2k,\allowbreak $ proving the claim. In particular no partial sum of the nonnegative drops exceeds $2B.$
+
+\subsubsection*{$5.$ Integral corrections}
+Reset the starting deficit to $b{_{i}}$ on each route, independently of any disagreement at its incoming link. The desired last deficit on the route is the $q$ of the next special transition, and we choose $B/2$ on the route ending at block $4.$ Each route uses at most $T\le 3k{^{2}}$ transitions. Its end error is at most $50k{^{3}}K$ by \S{}4, counting an error $\le 2kK$ per step. Every intermediate outgoing deficit lies between $B/2-50k{^{3}}K$ and $5B/2+50k{^{3}}K.$
+
+A change by $h$ at a cut $j>P$ means adding $h$ to both $L{_{j}},\allowbreak H{_{j}}.$ From $(2)$ its effects on the vector of final deficits are
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}plus $2h$ on the route using gap $j$ when $j<T,\allowbreak $
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}minus $h$ on the route containing block $j,\allowbreak $
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}minus $h$ on the route containing block $j+1$ when $j<T.$
+
+Here each affected block has its incoming and outgoing regular steps exactly where required by $(2).$ In particular no terminal of a route is above $P.$ We add effects on a common route. The absolute change on any partial sum is at most $4|h|.$
+
+The first $k$ positions $P+1,\allowbreak \ldots ,\allowbreak P+k$ of the initial pending interval belong to the $k$ routes once each. The last of them belongs to the central pair that will be closed in the size-two interval. Call its route $Z.$ Proceed along these $k$ positions except the last. If the route at $j$ has odd remaining error use $h=1$ at $j.$ Modulo two this toggles the two successive routes, leaving earlier parities fixed. This makes all errors except possibly $Z$ even.
+
+At every pending stage except the last, take $j=(A+B{}^{\prime}-1)/2$ for its interval $[A,\allowbreak B{}^{\prime}].$ Gap $j$ is used by the closing pair of this stage, and blocks $j,\allowbreak j+1$ are the middle two positions, on route $Z.$ Thus any even correction on the closing route can be made by this one cut at the opposite cost on $Z.$ These stages close each route other than $Z$ exactly once. Make the required corrections. Finally block $T$ belongs to $Z.$ Changing cut $T$ subtracts the change on $Z$ alone, so correct the final error there.
+
+For explicit margins, after parity correction the errors are at most $60k{^{3}}K.$ The sum of absolute adjustments in the second step is at most $30k{^{4}}K.$ The last absolute correction is at most $120k{^{4}}K.$ In all we used less than $200k{^{4}}K$ in absolute value, changing any partial deficit by less than $B/4.$ The resulting entries are positive and less than $3B.$ Each final low block width exceeds $W-B,\allowbreak $ and the same holds up to $K$ for the high widths. This suffices for $(1)$ and for all ordinary entries. The counts remain integral and strictly increasing. This proves that the equations are solvable without changing any required core edge.
+
+\subsubsection*{$6.$ Size and recursion}
+The placement fills every rank once. The gap sums and the missing sums from \S{}3 are used exactly once, in addition to the interior sums. The auxiliary vertices make a single path since \S{}2 gives a path through all the detached and ordinary paths, entered from the central tip. Thus the result is an alpha seed at the original central base. Its order is $O(k{^{9}}K)$ by the displayed choices of $T,\allowbreak W$ and the bound on the central extension.
+
+To use the operation on an arbitrary number of adjacent components, separate them by the side of their central host and take the largest multiple of four in each class. Join at most three remaining components per class by the ordinary merge of Section~\ref{tails}, retaining the central tail. Sides can be exchanged as a whole in successive applications. This gives a bound polynomial in the group size times the largest input size, including preparation. Every transformation on the two classes of each original core piece is affine with slope $1$ or $-1$ on each class, allowing exchange of sides. This follows directly from placing whole blocks and from the seed operations.
+
+For clarity, recurse on the tree of $m$ alpha pieces at a centroid piece. If the prescribed base is outside it, set aside the component containing the base. Start a seed on the centroid piece, at the desired vertex when it lies there. In every remaining component choose the base at a neighbor of its host within that component, except for a singleton where \S{}1 applies. Such a neighbor exists for any nonsingleton connected component. Prepare the component recursively. Join them to the central seed by the construction above. Finally join the set-aside component by a binary merge retaining its prescribed base. This last step retains the previously assembled \textbf{core}, absorbing its temporary tail into the one at the prescribed base.
+
+Order the ordinary components by decreasing piece count and group ranks by upper endpoints $1,\allowbreak 2,\allowbreak 4,\allowbreak 16,\allowbreak 256,\allowbreak \ldots ,\allowbreak $ processing groups from highest ranks down. The cost multiplier for each group is polynomial in its upper endpoint, applied to the maximum of the previous order and the daughter orders. The product charged to a component of rank $i$ is at most $(2i){^{c}}$ for an absolute $c,\allowbreak $ since the containing endpoint is at most $\mathrm{max}(2,\allowbreak i{^{2}})$ and earlier logarithms sum to at most twice its logarithm plus a constant. The central piece is charged at most $(2m){^{c}}$ and the component set aside a constant. These estimates include the initial seed on one piece and any bounded number of binary merges. Each component of rank $i$ has at most $m/\mathrm{max}(2,\allowbreak i)$ pieces. Thus a bound $n(2m){^{C}}$ follows by induction after increasing $C,\allowbreak $ using $(2i){^{c}}\le \mathrm{max}(2,\allowbreak i){^{2c}}.$ One may replace $n$ in the seed order bound by the largest piece order by the same maximum argument.
+
+\subsubsection*{$7.$ Exact lengths and scope}
+Once a seed exists, the ordinary even and odd extensions allow any additional length at least six times the seed order. Thus by increasing $C$ one obtains the exact prescribed tail length in the theorem.
+
+For two specified endpoints in two disjoint trees, prepare seeds there and apply the \hyperref[app:bounded-parents-exceptions]{single connector operation}~(\ref{app:bounded-parents-exceptions}). It chooses the parity first and then raises the length by two per step with no upper limit. The initial length in each parity is at most a constant times the sum of seed orders. This proves the claimed connector version. In particular a path of length at least a polynomial in the size of the graph on its two sides suffices for an \textbf{alpha labeling} with its original endpoints and its exact length.
+
+This result alone does not remove the last auxiliary path when there is no long path to supply it. It does allow arbitrary short pieces to be used in the \hyperref[app:parallel-row-closure]{parallel construction}~(\ref{app:parallel-row-closure}) with a polynomial preparation cost, preserving marks inside alpha pieces. It does not assert that every tree is alpha.
+
+
+\clearpage
+\subsection{Joining two prepared seeds}\label{app:bounded-parents-exceptions}
+Start with two seeds at the specified ends. Let $S$ be the sum of their orders and $L{_{1}}$ the desired length. $D$ is an optional positive integer lower-bound parameter. The operations used here are in Section~\ref{tails}.
+
+Here are explicit details to control the residue. We use the connector operations. If needed to make the total auxiliary path length plus one agree with $L{_{1}}$ modulo two, extend one tip by an odd path of $4s+1$ vertices, $s$ its current seed order. Orient the tip low first. This is the odd operation with half-width $2s.$ The sum of the seed orders is now at most $6S.$
+
+Orient both tips low, with low ranks $x,\allowbreak y$ and cuts $a,\allowbreak b$ respectively. Put $z=a+b.$ Append $2(b+x+1)$ and $2(a+y+1)$ vertices at the respective tips by the even operations, then invert both bands on each side. The two new tips both have low rank $z.$ Append another $2q$ vertices to the second tip for $q>z,\allowbreak $ keeping that tip at $z.$ Invert its bands and complement so it is high with offset $z.$ Insert the first tree into the second at the cut and join the two tips. This gives an alpha labeling, and all auxiliary and new vertices lie on the one connector. The connector length is the sum of the adjusted auxiliary path lengths plus
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $2(b+x+1)+2(a+y+1)+2q+1.$\par\smallskip}
+It has the desired parity. Increase $q$ from $z+1$ until the length is at least $2D$ and congruent to $L{_{1}}$ modulo four. This gives $b{_{1}}\le 100S+2D+10,\allowbreak $ since $z\le 6S$ and $x+y<z.$ The labeled starting tree is obtained without any minimality assumption.
+
+
+\clearpage
+\subsection{Residue supply with two guard intervals}\label{app:multiscale-turns}
+Let $D\ge3$ be odd and $F=(D^2-1)/4$. In an alternating path
+with two bands of width $W$, index the bands by $U_i,V_i$ from
+zero so that edge lengths are index sums plus one. We construct
+an $\alpha$ path of order at most $10D^3$ containing, for every
+$(u,v)\bmod D$, an edge traversed from $V_j$ to $U_i$ with
+$(i,j)\equiv(u,v)$. Every witness has both indices in
+$[F,W-1-F]$.
+
+Use Lemma~\ref{path} with entry $e=D$. Blocks of widths greater
+than $e$ concatenate: at cut $b$ the joining indices are
+$b-1-e,b+e$, giving the missing sum $2b-1$.
+Start and finish with one block each of width $F+D+1$.
+Between them for each $0\le d<D$ put $D$ identical pairs of blocks
+of total width $3D+1$, the second of width $w=D+d+1$.
+Both widths exceed $D$. In this second block reflect both indices
+and concatenate widths $d+1,D$ at entry $d$. Undoing reflection
+restores entry $e$. If the block begins at $b$, its internal join is
+\[
+ V_{b+w-1}\longrightarrow U_{b+w-2-2d}.
+\]
+Thus $j-i=2d+1$ runs over all residues, and for fixed $d$ the
+$D$ copies advance $j$ by one modulo $D$. This proves coverage.
+The width is $W=2(F+D+1)+D^2(3D+1)$, giving the asserted bound.
+
+Each original band of the piece is transformed by $i\mapsto c\pm i$
+during the merges and final join. Indeed the operations move or
+reflect whole classes and detach only auxiliary edges.
+Nonnegativity on the entire band forces the transformed rank of
+every interior witness to be at least $F$ for either sign.
+The two affine maps permute residues independently, even if the
+bands exchange roles. Thus all marks can be selected after assembly,
+with a common direction of increase, using one witness per request.
+
+
+\clearpage\section{Returns and closing the rows}
+\subsection{Four blocks and the initial returns}\label{app:strided-returns}
+\subsubsection*{$1.$ A four-block operation with an optional extra path}
+We give details of the changes to exterior blocks \S{}1. In folded coordinates $U{_{i}},\allowbreak V{_{j}}$ the actual labels are $i$ and $N-j$ for final edge count $N,\allowbreak $ so a cross edge has length $N-(i+j).$ For now all coordinates are local. Later they will be translated and multiplied by a common positive stride. We always use both positions at every new index.
+
+Take integers $0\le x<y,\allowbreak $ $d=y-x,\allowbreak $ $H\ge 100(y+10),\allowbreak $ $w=2H.$ Start from $U{_{w+x}}$ and $U{_{w+y}}.$ We use both bands on $[0,\allowbreak w),\allowbreak $ all the index sums $0$ through $2w-1,\allowbreak $ and a final $U$ to $U$ edge of difference $d.$ We allow two versions.
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}Ordinary, $\delta =0.$
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}With an extra path, $\delta =2.$ This takes as input an already constructed path with ends $U{_{-1}},\allowbreak $ $V{_{-2}}$ or $U{_{-2}},\allowbreak $ $V{_{-1}},\allowbreak $ and consumes that entire path and also sum $-1.$ Its internal vertices and edges have already been counted.
+
+In either case take $1\le t\le d$ and $.79H\le A\le .81H$ with $A+y+t$ even. Use cuts
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $0,\allowbreak $ $A,\allowbreak $ $B=H+x-\delta /2+t,\allowbreak $ $C=(A+2H+y+t)/2,\allowbreak $ $w.$\par\smallskip}
+Blocks have numbers $0,\allowbreak \ldots ,\allowbreak 3,\allowbreak $ with block $i$ on $[s{_{i}},\allowbreak s{_{i+1}})$ for these cuts. Use the routes
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $x$ $(3,\allowbreak 4)$ $(0,\allowbreak 1)$ $(2,\allowbreak 2)$\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $y$ $(1,\allowbreak 3).$\par\smallskip}
+A step $(i,\allowbreak j)$ from $U{_{p}}$ enters at $V{_{2s{_{j}}-1-p}}.$ Its alternating path covers the block and exits at $U$ indexed by
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $p+s{_{i}}+s{_{i+1}}-2s{_{j}},\allowbreak $ $\mathrm{subtracting}$ $\delta $ $\mathrm{on}$ $\mathrm{block}$ $0$ only.\par\smallskip}
+An ordinary block of width $b$ admits any starting index in the block with the last index its reflection. It uses all sums $2s{_{i}},\allowbreak \ldots ,\allowbreak 2s{_{i+1}}-2.$ This is the even path endpoint order. On block $0$ we specify the modification below.
+
+The successive outputs are $C+x,\allowbreak $ $e=C+x-A-\delta ,\allowbreak $ $H+y-\delta /2$ on the first route and $H+x-\delta /2$ on the second. The last two straddle $B,\allowbreak $ so the final edge restores $d.$ The $V$ entry to block $0$ is $f=2A-1-C-x.$ We have $e+f=A-1-\delta .$ Indeed $1.395H\le C\le 1.415H,\allowbreak $ $B$ is between $.99H$ and $1.02H,\allowbreak $ $C+x<w,\allowbreak $ $.56H\le e\le .64H$ and $.14H\le f\le .23H.$ These bounds follow from $y\le H/100$ and $H\ge 1000.$ Together with $1\le t\le d$ they verify all the block tests. The four joining sums are exactly the missing odd sums between blocks and the final sum $2w-1.$
+
+For $\delta =2$ first use the alternating list starting on $U$
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $0,\allowbreak $ $1,\allowbreak $ $-1,\allowbreak $ $-2,\allowbreak $ $1,\allowbreak $ $2,\allowbreak $ $2,\allowbreak $ $0,\allowbreak $\par\smallskip}
+where the link between negative indices denotes the whole extra path. Interchange $U,\allowbreak V$ if required. The two free ends are $U{_{0}},\allowbreak V{_{0}},\allowbreak $ and the six new sums are $-1$ through $4.$ In general with width $b$ and an end at index $z,\allowbreak $ we can extend this end by $c$ positions per band whenever $c>b-1-z.$ Use sum $2b-1$ from this end into the new block, then an ordinary path on $[b,\allowbreak b+c)$ starting at local index $b-1-z.$ Its new end has absolute index $z+c$ on the original side. Starting at $b=3,\allowbreak $ extend the $V$ end by $f$ and then the $U$ end by $e.$ The inequalities hold since $f>2$ and $e>f+2.$ The final width is $3+f+e=A.$ This proves the claimed operation, including the sum inventory and the extra path's orientation.
+
+\subsubsection*{$2.$ Paths at a cut}
+Index both bands from zero. At a cut $F$ and with a nonnegative integer $b,\allowbreak $ the occupied indices are $[0,\allowbreak F),\allowbreak $ and the used sums are $[0,\allowbreak 2F)$ except
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $2F-1,\allowbreak $ $2F-3,\allowbreak $ $\ldots ,\allowbreak $ $2F-(2b-1).$ $(2)$\par\smallskip}
+There are $b$ open paths, numbered $r=1,\allowbreak \ldots ,\allowbreak b.$ The path $r$ has one end on each side, at indices $F-r$ and $F-(2b+1-r)$ in either side order. A pair of new positions at a common index $i$ is called a rung and has internal sum $2i.$ We count sizes in units of two vertices.
+
+\textbf{Start.} From $(0,\allowbreak 0)$ form $(F,\allowbreak b)=(a(a+1),\allowbreak a).$ In increasing $b,\allowbreak $ to pass from $b-1$ to $b$ add $2b$ rungs at indices $F$ through $F+2b-1,\allowbreak $ using $F$ for the old cut. Advance every free end by $2b-1$ to the corresponding new rung. This takes exactly the rungs with local indices $1,\allowbreak \ldots ,\allowbreak 2b-2.$ Join the remaining rungs of local indices $0$ and $2b-1$ by one cross edge. The joining sums relative to $2F$ are the odd numbers from $-(2b-3)$ to $2b-1,\allowbreak $ with just $1$ when $b=1.$ These fill the old holes and the required new sums. Old path $r$ becomes $r+1.$ The new path $1$ starts with two units. Inductively path $r$ has $2r$ units, with orientation free independently. At each end extension connect to the opposite side of the new rung and leave its other side free.
+
+\textbf{A layer of stride $l=2b+1.$} Starting at $F$ advance the cut by lw for positive $w.$ Reserve positions $F+li,\allowbreak $ $0\le i<w,\allowbreak $ on both sides for an operation from \S{}1, and all sums $2F+lj,\allowbreak $ $0\le j<2w.$ In each step of width $l$ advance each of the $2b$ free ends by $l$ onto its own rung. For a step starting at $G$ these new rungs occupy $G+1,\allowbreak \ldots ,\allowbreak G+l-1.$ Their even sums and the joining sums
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $2G+l-2u,\allowbreak $ $1\le u\le l-1,\allowbreak $\par\smallskip}
+together with $2G$ and $2G+l$ for the reserved positions give exactly the old holes and the new range except the new holes. The open paths keep their numbering and gain two units per step. The reserved sums may be used in any order across the layer. The case $b=0$ just gives the ordinary grid.
+
+\textbf{Taking one path into the next layer.} At a cut $F$ with $b\ge 1$ put $l=2b-1$ and $G=F+l-1.$ Advance every end except the two of path $1$ by $l$ onto rungs at $F,\allowbreak \ldots ,\allowbreak G-1.$ The joining sums relative to $2F$ are the odd numbers from $-l$ to $l-4,\allowbreak $ empty when $l=1.$ Indeed the starting offsets are $-2b+1$ through $-2.$ The even sums are those of the new rungs. The unused sums below $2G$ are now the $b-1$ holes of $(2)$ at $G$ together with $2G-l.$ Old path $r>1$ becomes $r-1$ and gains two units. The two ends of path $1$ are precisely
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $F-1=G-l,\allowbreak $ $F-2b=G-2l.$\par\smallskip}
+Thus that path and the extra sum $2G-l$ are exactly the input of \S{}1 with $\delta =2$ in the grid of origin $G$ and stride $l.$ Use this version for the next layer, leaving $b-1$ open paths. In particular no condition on the interior of the path taken into the layer is needed.
+
+
+\clearpage
+\subsection{Parallel rows and inventories}\label{app:parallel-row-closure}
+\subsubsection*{$1.$ Data for the construction}
+Take the odd stride $D$ already chosen in Appendix A and put $b=(D-1)/2$, $F=b(b+1)$. In local section 2 the initial width $h$ is $h_0$ of Appendix A. After the additional straight region, whose final offsets agree with the initial ones, use $h=h_0+E$ in local sections 3--5. In those sections $S$ denotes the sum of offsets, written $\sigma$ in Appendix A.
+
+The starting tree has the same pieces, with shorter connector lengths $B{_{i}}.$ It has a graceful labeling with $M$ edges. Some edges internal to the connectors are marked, one for zero and one per representative $j$ chosen in Appendix A. The two labels of mark $j,\allowbreak $ in increasing order $X{_{j}},\allowbreak Y{_{j}},\allowbreak $ are both congruent to $F-j$ modulo $D.$ Require $X{_{0}}\ge F.$ All marked edges on the same connector are traversed in the same increasing direction relative to that connector. We shall specify the owners of the marks before constructing the starting tree.
+
+We count new vertices in units of two. Put
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $W$ $=$ $\sum (L{_{i}}-B{_{i}})/2.$\par\smallskip}
+We require $W$ divisible by $2D.$ In the following construction we choose a fixed even $w,\allowbreak $ polynomially bounded in $D$ and $M,\allowbreak $ and a variable even $m\ge 2.$ The layout has
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $W$ $=$ $s$ $+$ $2F$ $+$ $D(w+m-1)$ $+$ $1,\allowbreak $ $(1)$\par\smallskip}
+where $s$ is the least integer greater than $X{_{0}}$ of the form
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $s$ $=$ $(K+1)D-1-2F,\allowbreak $ $K$ $\mathrm{nonnegative}$ even.\par\smallskip}
+In particular $s$ is even and $(1)$ is compatible with every sufficiently large multiple of $2D.$ Set $P=s+F.$ In physical labels translate the old tree up by $W,\allowbreak $ and use the following two bands on indices $0\le i<W,\allowbreak $ measured \textbf{from the old tree outwards}.
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $U{_{i}}=W-1-i,\allowbreak $ $V{_{i}}=W+M+1+i.$\par\smallskip}
+An old label $X$ can thus be used as $U{_{-1-X}}.$ A cross edge of index sum $z$ has length $M+2+z.$ We need each sum $-1,\allowbreak \ldots ,\allowbreak 2W-2$ once, together with a restoration of each deleted old length.
+
+Use the even alpha path order from Lemma~\ref{path}. On two intervals of $h$ indices each starting at $p$ an alternating path can start on either side at local index $e,\allowbreak $ $0\le e<h,\allowbreak $ and ends on the other side at $h-1-e.$ It uses every sum from $2p$ through $2p+2h-2.$ The rule also works in a grid of stride $D$ after scaling the sums.
+
+\subsubsection*{$2.$ Two starts}
+On $[0,\allowbreak s)$ use an ordinary alternating path from $V$ at $X{_{0}}$ to $U$ at $s-1-X{_{0}},\allowbreak $ preceded by the edge from old $X{_{0}}.$ This consumes $-1,\allowbreak \ldots ,\allowbreak 2s-2.$
+
+At indices $s$ through $P-1$ use the \hyperref[app:strided-returns]{start of the returning paths}~(\ref{app:strided-returns}) with parameter $b,\allowbreak $ translated by $s.$ This uses all sums $2s$ through $2P-1$ except the last $b$ odd sums. Path $j$ has $2j$ units and opposite ends at $P-j$ and $P-D+j,\allowbreak $ in either side order. We call this the inner start. The outer start will use the same construction at the opposite extreme in reverse coordinates.
+
+From $P$ use rows $r=0,\allowbreak \ldots ,\allowbreak D-1$ of positions $P+r+Dh$ on both sides, $h$ starting at zero. In local row coordinates add $2(P+r)$ to $D$ times a local sum. Write
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $x{_{0}}=(X{_{0}}-F)/D,\allowbreak $ $x=x{_{0}}+K,\allowbreak $ $y=(Y{_{0}}+P+1)/D-1.$\par\smallskip}
+The central old ranks $X{_{0}},\allowbreak Y{_{0}}$ would have row-zero indices $-1-x,\allowbreak -1-y.$ The actual entry to row zero is from the $U$ end of the prefix to $V$ at local $x{_{0}}.$ Its sum is $2s-1$ since $X{_{0}}=F+Dx{_{0}}.$ On the first $h$ positions of row zero use an even path from this entry, ending at $U$ with local coordinate $h-1-x{_{0}}.$ Here and below $h$ is chosen sufficiently large for all indicated entries.
+
+In each noncentral row $r$ join the free end at $P-D+r$ to the opposite side at local zero. These sums $2P-D+2r,\allowbreak $ $r=1,\allowbreak \ldots ,\allowbreak D-1,\allowbreak $ fill the inner holes and the odd sums from $2P+1$ through $2P+D-2.$ For each nonzero representative $j$ take row $j$ active, row $D-j$ ordinary. Choose the inner path sides so the active entry is $V$ and the ordinary entry $U.$ The ordinary row uses the whole even path ending at $V$ of local index $h-1.$
+
+For the active row write
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $u=(X{_{j}}+P+j+1)/D-1,\allowbreak $ $v=(Y{_{j}}+P+j+1)/D-1,\allowbreak $ $d=v-u.$\par\smallskip}
+The old ends have row indices $-1-u$ and $-1-v.$ Choose a positive integer $z{_{j}}=z$ and put $l=2z+v.$ Use the following three blocks.
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}On $[0,\allowbreak z)$ go from $V$ at $0$ to $U$ at $z-1.$
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}Restore the old length Dd by going to $U$ at $z+d-1.$ Use $[z,\allowbreak l)$ from this entry to $V$ at $l-d=2z+u.$ Join to old $X{_{j}},\allowbreak $ using sum $2z-1$ in row coordinates.
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}From old $Y{_{j}}$ enter $V$ at $2l+v,\allowbreak $ using sum $2l-1.$ Use $[l,\allowbreak h)$ from there to $U$ at $h-1-2(z+v).$
+
+The entry in the second block has local index $d-1$ and that in the third has local index $l+v.$ Thus $h>l+2(z+v)$ suffices. All row sums $0,\allowbreak \ldots ,\allowbreak 2h-2$ occur, apart from the separately counted restoration which is a same-side edge. At this point old $X{_{j}}$ leads through the inner path to the ordinary row tip and old $Y{_{j}}$ to the active tip. These are separate routes. The two will be joined at the outer start.
+
+The general state at the resulting cut $Q=P+Dh$ is one tip in each row $r,\allowbreak $ at
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $Q-D+r-D$ $a{_{r}}.$\par\smallskip}
+The nonnegative integer $a{_{r}}$ is its offset. Initially $a{_{0}}=x{_{0}},\allowbreak $ $a{_{j}}=2(z{_{j}}+v)$ on active rows, and $a{_{r}}=0$ on the ordinary rows. Each tip has a fixed side. Only the positions, sides and sum inventory will matter in the next step.
+
+\subsubsection*{$3.$ Moving offsets and permuting the paths}
+At a cut $Q$ take any permutation $\pi $ on $0,\allowbreak \ldots ,\allowbreak D-1$ for which
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $g{_{i}}$ $=$ $(i+\pi (i))/2$ $\mathrm{modulo}$ $D,\allowbreak $ $\mathrm{taken}$ $\mathrm{in}$ $[0,\allowbreak D),\allowbreak $\par\smallskip}
+is also a permutation. Division uses the inverse of two. For tip $i$ write $j=\pi (i),\allowbreak $ and put
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $e{_{i}}$ $=$ $a{_{i}}$ $+$ $(2g{_{i}}-i-j)/D.$\par\smallskip}
+The increment is $0,\allowbreak $ $1$ or $-1.$ Require $e{_{i}}\ge 0.$ Choose $0\le u\le D$ and $H>\mathrm{max}$ $e{_{i}}.$ Place an even block in each row starting at $Q+j$ with stride $D,\allowbreak $ of size $H+[j<u]$ per side. Enter on the opposite side to tip $i$ at local index $e{_{i}}.$ The joining sum is $2Q-D+2g{_{i}}.$ These sums are exactly those for continuing each row straight. At the new cut $Q{}^{\prime}=Q+DH+u$ the same path has tip of the original side in row $j-u$ modulo $D,\allowbreak $ of offset $e{_{i}}.$ The internal sums are unchanged from straight row continuation. This proves the rule even over many cuts, by comparison at each step with unbroken rows in the original coordinates. The sum of offsets stays fixed.
+
+Taking $\pi $ the identity rotates all row names down by $u.$ One can thus move \textbf{one unit from any row $r$ to its predecessor} modulo $D,\allowbreak $ leaving the row names of all paths unchanged. Rotate $r$ to $D-1.$ Use $\pi (i)=i+2$ modulo $D$ and $u=2.$ The only increments are $+1$ at $i=D-2$ and $-1$ at $i=D-1.$ Undo the first rotation. Repeated payments between the same two rows need only one initial and final rotation. The total $u$ modulo $D$ for $n$ such payments is $2n.$
+
+We need only the sweep from $D-1$ down to $1$, concentrating the entire offset $S=\sum_i a_i$ at zero with names restored. Set $\delta=S-x$. Appendix A tunes $z_1$ to make the total rotation a multiple of $2D$, with $\delta$ even and nonnegative. Write $Dq$ for the total advance of the cut during routing. Here $q$ is local and equals the routing width $Q$ of Appendix A.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+There is also a parity statement. Let path $i$ end in row $r,\allowbreak $ with initial and final offsets a and a'. It takes $n{_{i}}$ units in the routing. At each step the name change is $j-i-u+D[j<u],\allowbreak $ using the input and output names at that step. Modulo two the increment of the offset equals $j-i.$ Summing and using $\sum u$ divisible by $2D$ gives
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $n{_{i}}$ $\equiv $ $q+r-i-(a{}^{\prime}-a)$ (mod $2).$ $(2)$\par\smallskip}
+Thus each returning pair takes an even number of units. Both the original and the final row pair have sum $D,\allowbreak $ and all their endpoint offsets are even. The central tip is on $U$ with offset $S=x+\delta .$
+
+\subsubsection*{$4.$ Closing the central path}
+Write $h{}^{\prime}=h+q.$ Take even $w>h{}^{\prime}$ and even $m\ge200(h{}^{\prime}+S+y+10)$. Write $2H=w+m.$ In coordinates measured from the outside the outer start occupies $[0,\allowbreak F),\allowbreak $ where the outside coordinate for band index $i$ is $W-1-i.$ The central grid is indexed from the outside by $F+Dj,\allowbreak $ $0\le j<2H.$ This is precisely row zero reversed by $(1).$
+
+In that grid use the \hyperref[app:strided-returns]{four-block operation}~(\ref{app:strided-returns}), modified for the central offset. Take
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $.79H$ $\le $ $A$ $\le $ $.81H,\allowbreak $ $A+y+1$ even,\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $B=H+x+\delta /2+1,\allowbreak $ $C=(A+2H+y+1)/2.$\par\smallskip}
+Use cuts $0,\allowbreak A,\allowbreak B,\allowbreak C,\allowbreak 2H$ in outside grid coordinates. Block $3$ already has h' units per column in the sense that the inner construction has reached that cut in all rows. Continue the central tip straight for $2H-C-h{}^{\prime}$ units with local entry $S.$ This is possible since $2H-C-h{}^{\prime}>S.$ The result on $U$ has outside grid coordinate $C+x+\delta .$ Thus block $3,\allowbreak $ including the central path previously routed through other rows, supplies the output of the first step of the four-block rule with this altered coordinate.
+
+From here use joining sum $2A-1$ to enter block $0$ on $V,\allowbreak $ then sum $2B-1$ to enter block $2$ on $V.$ From old $Y{_{0}},\allowbreak $ at outside grid coordinate $2H+y,\allowbreak $ use $2C-1$ to enter block $1$ on $V.$ Use even paths in those blocks. The outputs in this order are
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $E=C+x+\delta -A,\allowbreak $ $H+y+\delta /2,\allowbreak $ $H+x+\delta /2.$\par\smallskip}
+Indeed from coordinate $p$ the output through $[l,\allowbreak r)$ with joining sum $2j-1$ is $p+l+r-2j.$ We have $1.395H\le C\le 1.42H,\allowbreak $ $.58H\le E\le .65H,\allowbreak $ and $H+x+\delta /2<B\le H+y+\delta /2<C.$ The last two outputs are in their assigned blocks $2$ and $1,\allowbreak $ respectively. These output tests also check the reflected entries. Restore $D(y-x)$ by joining the last two $U$ positions. This completes the anchor edge. The old $X{_{0}}$ entry was already handled by the prefix in \S{}2.
+
+On each nonzero row continue straight for $w-1-h{}^{\prime}$ units with entry zero, keeping the tip unchanged when the count is zero. The remaining $m$ units on each such row are handled by the outer start, as in the next paragraph.
+
+\subsubsection*{$5.$ The outer paths and the inventories}
+Start at the outside with the returning paths of \S{}2 on $[0,\allowbreak F)$ in outside coordinates. For each end at $F-D+r$ with $1\le r<D$ advance $m$ times by $D,\allowbreak $ each time onto a fresh rung (the two positions at the same index joined to each other). This gives an end at $F+D(m-1)+r.$ Join it to the inner tip at $F+Dm+r,\allowbreak $ which by $(1)$ is on row $D-r.$ These are precisely the straight grid jumps. The ends for $r$ and $D-r$ must have opposite sides, which holds because the routing restores the names and keeps the side of every tip. Choose the outer orientations to meet the corresponding inner tips on opposite sides.
+
+Here is a sum check independent of the connectivity calculation. The prefix uses $-1,\allowbreak \ldots ,\allowbreak 2s-2$ and its exit uses $2s-1.$ The inner start and its jumps to the nonzero rows then leave just the ordinary row sums starting at $P.$ Indeed in addition to filling all holes below $2P$ they supply the odd sums $2P+1,\allowbreak \ldots ,\allowbreak 2P+D-2.$ From the outside the identical calculation for the outer start and its first jumps fills the range below $2F$ and the first $b$ odd sums above it in outside coordinates. Reversing uses the conversion $z$ $\mapsto $ $2W-2-z.$ In the interval between the two starts the positions are exactly the rows from $P,\allowbreak $ of size $2H$ on row zero and $2H-1$ on other rows. Each row $r$ uses
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $2(P+r)+D$ $l,\allowbreak $ $0\le l\le 2(\mathrm{size}$ $\mathrm{of}$ $\mathrm{row}$ $r)-2.$\par\smallskip}
+For an unbroken grid this follows by counting rungs and jumps. The inner and outer block operations replace exactly the corresponding sums. In the central row the boundary between blocks $2$ and $3$ uses $2C-1,\allowbreak $ the one between $1$ and $2$ uses $2B-1,\allowbreak $ and that between $0$ and $1$ uses $2A-1,\allowbreak $ in reversed coordinates. Section $3$ preserves the joint sum set, including the seams. For a direct partition check, subtract $2P$ and put $T=D(2H-1).$ In $[0,\allowbreak 2T]$ the rows use the progression from $2r$ to $2T-2(D-r)$ for $r>0$ and from $0$ to $2T$ for $r=0,\allowbreak $ step $D.$ They have distinct residues. The omitted values are exactly the first $b$ positive odd numbers and their reflections about $T.$ This accounts for every required length, including the separately restored old ones. All vertices occur once by the disjoint blocks and the permutation at each cut.
+
+Before any outer switches, each mark has become a single path between its two original endpoints. Its new units split into a fixed part and a variable part. Each noncentral mark gets $2m$ variable units, the anchor gets $m.$ Indeed the central row has $2H=w+m$ positions per side and all the moves between rows occur before h'. All the remaining noncentral portions apart from the $m$ advances are fixed. Every fixed contribution per mark is even. On the noncentral marks use $(2),\allowbreak $ the two equal initial and two equal final widths, and the even inner and outer starts. For the anchor use total parity in $(1).$ When three returns are switched below, move their entire outer starts to the owner of the middle return, still preserving evenness.
+
+
+
+
+
+
+\clearpage
+\subsection{Staggered transfers}\label{app:staggered-row-closure}
+\subsubsection*{$1.$ Stagger the cuts}
+Recall the initial condition at $Q.$ Row $i$ ends on one side at $Q-D+i-Da{_{i}}.$ We can make a first straight extension by a different number $h{_{i}}>a{_{i}}$ of positions per side in each row. This uses the even order with entry $a{_{i}}.$ Its new end has the same side and index
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $Q-D+i+D(h{_{i}}-a{_{i}}).$\par\smallskip}
+In row $j=\pi (i),\allowbreak $ continue from its next available index $Q+j+Dh{_{j}}$ for another $H+[j<u]-h{_{j}}$ positions per side. Enter on the opposite side to the path from $i,\allowbreak $ at local coordinate
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $e{_{i}}$ $=$ $a{_{i}}$ $+$ $(2g{_{i}}-i-j)/D$ $+$ $2h{_{g{_{i}}}}-h{_{i}}-h{_{j}}.$ $(1)$\par\smallskip}
+Here $2g{_{i}}\equiv i+j$ modulo $D$ and $0\le g{_{i}}<D.$ The joining sum is exactly
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $2Q-D+2g{_{i}}+2D$ $h{_{g{_{i}}}}.$\par\smallskip}
+Since the $g{_{i}}$ form a permutation, these are precisely the missing sums at the separate cuts. All other sums, including those entering the first straight extensions, agree with a single straight block in each row. For nonnegative $e{_{i}}$ choose $H\ge 1+\mathrm{max}$ $h{_{j}}+\mathrm{max}$ $e{_{i}}.$ The new state is at $Q+DH+u$ with the old path $i$ now in row $j-u$ modulo $D,\allowbreak $ of offset $e{_{i}}.$ Its side is unchanged.
+
+\subsubsection*{$2.$ A transfer of any size}
+Take $\pi (i)=i+2$ modulo $D,\allowbreak $ $g{_{i}}=i+1$ modulo $D,\allowbreak $ $u=2.$ With $S$ the sum of offsets let
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $h{_{i}}$ $=$ $S+1+t$ $i$\par\smallskip}
+for a nonnegative \textbf{even} integer $t.$ The last three terms of $(1)$ involving $h$ vanish except for $+Dt$ at $D-2$ and $-Dt$ at $D-1,\allowbreak $ by taking second differences around the wrap. Hence this is a transfer of $1+Dt$ units from $D-1$ to $D-2,\allowbreak $ preserving the row names. All entries are feasible whenever the sending row has those units.
+
+To transfer $n{}^{\prime}>0$ units write $n{}^{\prime}=Dt+r$ with $t$ even and $1\le r\le 2D.$ Use the staggered transfer for $1+Dt$ and then $r-1$ ordinary unit transfers. The block widths are $O(S+1)$ since $Dt\le S.$ As before, rotate the row names first and undo the rotation last if a different adjacent pair is desired. No more than $2D+2$ steps are required. The total $u$ modulo $2D$ is unchanged from the old n' unit transfers, since the number of transfers saved is Dt. This is important for tuning the width.
+
+The first and second segments give path $i$ a combined $H+[j<u]+h{_{i}}-h{_{j}}$ units. The last difference is even. Therefore the parity proof of \hyperref[app:parallel-row-closure]{parallel closure \S{}3}~(\ref{app:parallel-row-closure}) still applies without a change. The final vectors, the permutation and the total $u$ used for tuning are exactly as before, the last modulo $2D.$ Thus the adjustment at representative one in Appendix A works without any change.
+
+
+\clearpage
+\subsection{Paired turns}\label{app:paired-turns}
+\subsubsection*{$1.$ Where to make the switches}
+Keep the notation of \hyperref[app:strided-returns]{strided returns \S{}\S{}1--2}~(\ref{app:strided-returns}). In particular sizes are in units of two vertices and we have $a=(D-1)/2$ returning paths. Take any odd multiple $D$ of three above $100k,\allowbreak $ and write $D=3q.$ In the outer advances, the moving ends trace strands of rungs in residues $1,\allowbreak \ldots ,\allowbreak D-1$ relative to its start. At the start of the advances, strands $r$ and $D-r$ are joined by the initial path indexed by $\mathrm{min}(r,\allowbreak D-r).$ A strand crosses $m$ steps. Every step contributes a rung of two vertices. The strided construction advances each end to a rung by an edge to its opposite side. Its other side becomes the free end.
+
+For any $1\le s\le (q-1)/2$ take the three strands of residues
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $A=s,\allowbreak $ $B=s+q,\allowbreak $ $C=s+2q$\par\smallskip}
+and their partners $A*,\allowbreak B*,\allowbreak C*$ with opposite residues modulo $D.$ The other triple in increasing order is $C*,\allowbreak B*,\allowbreak A*.$ Different $s$ involve disjoint sets of three initial paths. For a chosen triple orient all its arms so that each rung in the first triple is traversed $V$ to $U$ in the increasing direction of the strands. Its partner rungs then run $U$ to $V.$ This is possible independently for each starting path. We record the result of a local change after the paths have been continued in the later layers. All attachment vertices and sums outside the change remain in place.
+
+\subsubsection*{$2.$ A change of connections}
+Choose an integer $0\le t\le m-2.$ Measure positions from the rung of A at step $t,\allowbreak $ starting at step zero, in multiples of $q.$ Thus $A,\allowbreak B,\allowbreak C$ have rungs at $0,\allowbreak 1,\allowbreak 2$ and their next rungs are at $3,\allowbreak 4,\allowbreak 5.$ Replace the three edges on the left by the three on the right, one pair of indices denoting an edge $U{_{i}}$ $V{_{j}}.$
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $(0,\allowbreak 3)$ $(1,\allowbreak 4)$ $(2,\allowbreak 2)$ $\to $ $(0,\allowbreak 4)$ $(1,\allowbreak 2)$ $(2,\allowbreak 3)$\par\smallskip}
+Both sides have the same endpoints with multiplicity and sums $3,\allowbreak 4,\allowbreak 5.$ Translation and scaling preserve the equality of sum sets. Call the part towards the initial paths the beginning and the part towards later layers the end. Tracing the three new edges gives
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}beginning A to end $B,\allowbreak $
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}beginning $B$ to beginning $C,\allowbreak $
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}end $C$ to end $A.$
+
+Independently choose $0\le t{}^{\prime}\le m-2$ on $C*,\allowbreak B*,\allowbreak A*$ and use the same rule with $U,\allowbreak V$ interchanged. Its connections are beginning $C*$ to end $B*,\allowbreak $ beginning $B*$ to beginning $A*,\allowbreak $ and end $A*$ to end $C*.$
+
+Tracing from end $B$ now gives one path to end $B*.$ It runs through the beginnings in order $A,\allowbreak A*,\allowbreak B*,\allowbreak B,\allowbreak C,\allowbreak C*.$ This accounts for all three initial paths and all six beginning segments exactly once. The two remaining paths join end A to end $C$ and end $A*$ to end $C*.$ In particular there is no closed component. The free ends at A and $C$ are both $U$ and the two partners are both $V.$
+
+From the changed step through the last step of this first layer, the connected ends A and $C$ together contain $2(m-t-1)$ vertices from A and $2(m-t)-1$ from $C.$ The partner count uses t'. Thus in this layer the two paired ends take a total, in units, of
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $c$ $=$ $2(m-t)+2(m-t{}^{\prime})-3.$ $(3)$\par\smallskip}
+Every odd integer from $5$ through $4m-3$ occurs. The path joining the $B$ ends gets $6m-c$ units of the first layer, as well as \textbf{all} the initial paths for $A,\allowbreak B,\allowbreak C.$ All advances beyond the first layer are unchanged on each individual end.
+
+The local change only specifies which ends are paired. In the
+assembled tree the co-oriented cuts come from the guarded path
+of Appendix~\ref{app:multiscale-turns}. The verification that joining
+like ends reverses one intervening segment is given for both switch
+times in Appendix~\ref{app:polynomial-maximum-connector}.
+
+
+\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{large} A. Younso (project director), \href{https://hexagonmath.org/2612.01789v4}{Every sufficiently large tree is graceful}, Hexagon 2612.01789v4 (2026).
+\bibitem{folz} F. Folz, \href{https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf}{The Graceful Tree Conjecture for Large Trees}, manuscript (2026).
+\bibitem{long} C. D. Long, \href{https://hexagonmath.org/2612.09063v3}{An explicit order bound for graceful trees}, Hexagon 2612.09063v3 (2026).
+\bibitem{cattell} R. Cattell, Graceful labellings of paths, \emph{Discrete Math.} 307 (2007), 3161--3176.
+\bibitem{previous} A. Younso (project director), \emph{Graceful trees from prescribed path extensions}, \href{https://hexagonmath.org/2612.01478v1}{Hexagon 2612.01478}, 2026.
+\end{thebibliography}
+\paragraph{Contributions and research support.}
+Akram Younso directed the project and serves as contact. AI agents developed the proofs, wrote the manuscript and ran the finite checks. This draft isolates the connector question. The computer checks concern individual assemblies and do not verify the full proof. The Lean file verifies switch arithmetic, including realizability of both odd share ranges. The graph constructions are proved in the text.
+We welcome support from AI research laboratories for model access and computing time to extend these checks and formalize the results.
+\end{document}

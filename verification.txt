@@ -1,0 +1,21 @@
+'excludedOnce' depends on axioms: [propext, Quot.sound]
+'rungOdd' depends on axioms: [propext, Quot.sound]
+'lateRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'earlyRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'switchSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking guard.py
+Guarded paths checked for every odd stride 3 through 151
+Checking verify_alpha_tail_merge.py
+{'paths': 8055, 'parity': 406, 'merged': 409, 'largest': 512730}
+Checking verify_paired_turns.py
+{'paired turns': 3850, 'switched trees': 4, 'literal vertices': 782276, 'checked layers': 7452, 'target vectors': 24, 'exact shares': 124}
+Checking verify_parallel_row_closure.py
+Counter({'vertices': 13754909, 'seams': 75200, 'literal seams': 480, 'permutations': 15, 'full trees': 9, 'routed permutations': 4})
+Checking verify_polynomial_alpha_seed.py
+Counter({'vertices': 6750232, 'macro blocks': 135648, 'routes': 1592, 'literal assemblies': 10})
+Checking verify_polynomial_maximum_connector.py
+Counter({'vertices': 3830904, 'late transfers': 1262, 'early transfers': 1078, 'local early shares': 984, 'light late': 705, 'skipped widths': 203, 'allocations': 90, 'late trees': 3, 'early trees': 3})
+Checking verify_staggered_row_closure.py
+Counter({'bulk transfers': 1766, 'comparisons': 300, 'large routings': 4}) Counter({'vertices': 3157939, 'seams': 68509, 'full trees': 5})
+Checking verify_strided_returns.py
+{'block paths': 210, 'literal preparations': 4, 'seed connectors': 200, 'initial cuts': 50, 'full layouts': 64, 'layout positions': 1480980, 'tile strand changes': 1745, 'literal trees': 5, 'literal vertices': 1540068, 'most literal layers': 6, 'arithmetic layers': 14842, 'exact target vectors': 14}
