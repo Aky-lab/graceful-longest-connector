@@ -1,6 +1,6 @@
 # One Long Connector Suffices for Graceful Tree Subdivisions
 
-**Private manuscript** · [Read PDF](paper.pdf) · [LaTeX source](paper.tex) · [Lean](Proof.lean) · [Checks](checks)
+**Preprint v1.0** · [Read PDF](paper.pdf) · [LaTeX source](paper.tex) · [Lean](Proof.lean) · [Checks](checks)
 
 Given alpha labelings on the pieces, a single sufficiently long connector permits a direct graceful labeling with all other lengths prescribed.
 
@@ -36,3 +36,7 @@ The graph and path constructions, recursive polynomial growth and full inventory
 Akram Younso directed the project and is the [contact person](mailto:AkramYounso@protonmail.com). OpenAI Codex agents developed the arguments, drafted the paper and ran the checks.
 
 We invite AI research laboratories interested in mathematical discovery to examine the proof and accompanying calculations. Model access and computing time would support further experiments and formal verification.
+
+## License
+
+The manuscript and its TeX source are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
